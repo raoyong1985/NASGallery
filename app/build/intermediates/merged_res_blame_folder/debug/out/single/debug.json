@@ -1,31 +1,27 @@
 [
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/drawable_launch_background.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/drawable/launch_background.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/layout-sw600dp_activity_main.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/layout-sw600dp/activity_main.xml"
     },
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/xml_network_security_config.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/xml/network_security_config.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/layout-sw600dp_activity_main.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/layout-sw600dp/activity_main.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/xml_network_security_config.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/xml/network_security_config.xml"
     },
     {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/drawable/ic_launcher_foreground.xml"
-    },
-    {
-        "merged": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-merged_res-21:/layout_activity_main.xml.flat",
-        "source": "/home/ethan/.gradle/daemon/8.5/com.nas.gallery.app-main-23:/layout/activity_main.xml"
+        "merged": "com.nas.gallery.app-merged_res-21:/drawable_launch_background.xml.flat",
+        "source": "com.nas.gallery.app-main-23:/drawable/launch_background.xml"
     },
     {
         "merged": "com.nas.gallery.app-merged_res-21:/layout_activity_main.xml.flat",
