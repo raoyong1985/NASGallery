@@ -13,44 +13,11 @@ import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
 
 private const val URL_LOCAL = "http://192.168.50.100"
-private const val URL_REMOTE = "https://qianxun001.top:666"
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
-    private lateinit var connectivityManager: ConnectivityManager
-
-    private var lastNetworkHost = ""
-    private var isNetworkChangePending = false
-
-    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: Network) {
-            runOnUiThread { scheduleNetworkCheck() }
-        }
-
-        override fun onLost(network: Network) {
-            runOnUiThread { scheduleNetworkCheck() }
-        }
-
-        override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-            runOnUiThread { scheduleNetworkCheck() }
-        }
-    }
-
-    private fun scheduleNetworkCheck() {
-        if (isNetworkChangePending) return
-        isNetworkChangePending = true
-        webView.postDelayed({
-            isNetworkChangePending = false
-            val targetUrl = getBaseUrl()
-            val targetHost = Uri.parse(targetUrl).host ?: return@postDelayed
-            if (targetHost != lastNetworkHost) {
-                lastNetworkHost = targetHost
-                webView.loadUrl(targetUrl)
-            }
-        }, 500)
-    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,15 +27,11 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
 
-        // 硬件加速
         window.setFlags(
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED
         )
 
-        connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-
-        // WebView 配置
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -88,7 +51,6 @@ class MainActivity : AppCompatActivity() {
         webView.isVerticalScrollBarEnabled = true
         webView.isHorizontalScrollBarEnabled = true
 
-        // WebView 客户端
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url ?: return false
@@ -97,7 +59,7 @@ class MainActivity : AppCompatActivity() {
                 return when {
                     scheme == "http" || scheme == "https" -> {
                         val host = url.host ?: ""
-                        if (host == Uri.parse(URL_LOCAL).host || host == Uri.parse(URL_REMOTE).host) {
+                        if (host == Uri.parse(URL_LOCAL).host) {
                             false
                         } else {
                             startActivity(Intent(Intent.ACTION_VIEW, url))
@@ -116,7 +78,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // WebChromeClient：驱动线性进度条
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
@@ -124,13 +85,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 注册网络回调
-        connectivityManager.registerDefaultNetworkCallback(networkCallback)
+        webView.loadUrl(URL_LOCAL)
 
-        lastNetworkHost = Uri.parse(getBaseUrl()).host ?: ""
-        webView.loadUrl(getBaseUrl())
-
-        // 右划返回：从左边缘80px内开始，向右滑动超过100px → 返回
+        // 右划返回：从左边缘80px内开始，向右滑动超过100px → 退出
         var startX = 0f
         webView.setOnTouchListener { _, event ->
             when (event.action) {
@@ -162,16 +119,7 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
     }
 
-    private fun getBaseUrl(): String = if (isLanNetwork()) URL_LOCAL else URL_REMOTE
-
-    private fun isLanNetwork(): Boolean {
-        val network = connectivityManager.activeNetwork ?: return false
-        val caps = connectivityManager.getNetworkCapabilities(network) ?: return false
-        return caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
-    }
-
     override fun onDestroy() {
-        connectivityManager.unregisterNetworkCallback(networkCallback)
         webView.stopLoading()
         webView.destroy()
         super.onDestroy()
