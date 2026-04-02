@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#161618</color>
+    <string name="app_name">NAS相册</string>
+    <style name="Theme.NASGallery" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#2d87f0</item>
+        <item name="colorPrimaryDark">#1a1a2e</item>
+        <item name="colorAccent">#2d87f0</item>
+        <item name="android:statusBarColor">#161618</item>
+        <item name="android:navigationBarColor">#161618</item>
+        <item name="android:windowBackground">#161618</item>
+    </style>
+    <style name="Theme.NASGallery.Launch" parent="Theme.NASGallery">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+</resources>
