@@ -1,24 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 平板专用布局（屏幕宽度 >= 600dp） -->
+<!-- 平板布局（和手机一致） -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#0D0D0F"
     tools:context=".MainActivity">
 
+    <!-- WebView -->
     <WebView
         android:id="@+id/webView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <!-- 顶部进度条 -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
+        android:layout_height="1dp"
         android:layout_gravity="top"
-        android:indeterminate="true"
-        android:visibility="gone" />
+        android:indeterminate="false"
+        android:max="100"
+        android:visibility="gone"
+        android:indeterminateTint="#4fc3f7" />
 
+    <!-- 启动页（最后声明 = 最上层） -->
+    <FrameLayout
+        android:id="@+id/splashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0D0D0F">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+<TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="NAS Gallery"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="记录每一个精彩瞬间"
+                android:textSize="16sp"
+                android:textColor="#88AACC" />
+
+            <ProgressBar
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="240dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="48dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#4fc3f7" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="正在连接相册…"
+                android:textSize="14sp"
+                android:textColor="#6688AA" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 错误页 -->
+    <FrameLayout
+        android:id="@+id/errorOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0D0D0F"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/ic_error_alert" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="连接失败"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#CCCCCC" />
+
+            <TextView
+                android:id="@+id/errorDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:maxWidth="320dp"
+                android:lineSpacingExtra="5dp"
+                android:text="请检查网络后重试"
+                android:textSize="16sp"
+                android:textColor="#888888" />
+
+            <Button
+                android:id="@+id/btnRetry"
+                android:layout_width="220dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="40dp"
+                android:text="重新加载"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:backgroundTint="#2d87f0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/version_name"
+                android:textSize="11sp"
+                android:textColor="#444444" />
+        </LinearLayout>
+    </FrameLayout>
 </FrameLayout>

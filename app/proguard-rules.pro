@@ -1,9 +1,33 @@
-# WebView相关保留
--keepclassmembers class * extends android.webkit.WebViewClient {
-    public void *(android.webkit.WebView, java.lang.String, android.graphics.Bitmap);
-    public boolean *(android.webkit.WebView, java.lang.String);
-    public void *(android.webkit.WebView, java.lang.String);
+# =============================
+# WebView 保护
+# =============================
+# 保护所有 WebView 相关类
+-keep class android.webkit.** { *; }
+-keep class android.webkit.WebView { *; }
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
 }
--keepclassmembers class * extends android.webkit.WebChromeClient {
-    public void *(android.webkit.WebView, java.lang.String);
+-keepattributes *Annotation*
+-keepattributes JavascriptInterface
+
+# =============================
+# Kotlin 保护
+# =============================
+-keep class kotlin.** { *; }
+-keep class kotlin.Metadata { *; }
+-dontwarn kotlin.**
+-keepclassmembers class **$WhenMappings {
+    <fields>;
 }
+
+# =============================
+# AndroidX 保护
+# =============================
+-keep class androidx.** { *; }
+-dontwarn androidx.**
+
+# =============================
+# OkHttp 保护（已引入但未直接使用）
+# =============================
+-dontwarn com.squareup.okhttp3.**
+-dontwarn okio.**

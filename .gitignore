@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+
+# Build
+*/build/
+
+# Keystore
+*.keystore
+*.jks
+keystore.properties
+
+# IDE
+.idea/
+*.iml
+local.properties
