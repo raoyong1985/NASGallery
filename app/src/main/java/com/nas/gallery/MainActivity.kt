@@ -22,28 +22,34 @@ class MainActivity : AppCompatActivity() {
     private lateinit var connectivityManager: ConnectivityManager
 
     private var lastNetworkHost = ""
+    private var isNetworkChangePending = false
 
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
-            runOnUiThread { handleNetworkChange() }
+            runOnUiThread { scheduleNetworkCheck() }
         }
 
         override fun onLost(network: Network) {
-            runOnUiThread { handleNetworkChange() }
+            runOnUiThread { scheduleNetworkCheck() }
         }
 
         override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-            runOnUiThread { handleNetworkChange() }
+            runOnUiThread { scheduleNetworkCheck() }
         }
     }
 
-    private fun handleNetworkChange() {
-        val targetUrl = getBaseUrl()
-        val targetHost = Uri.parse(targetUrl).host ?: return
-        if (targetHost != lastNetworkHost) {
-            lastNetworkHost = targetHost
-            webView.loadUrl(targetUrl)
-        }
+    private fun scheduleNetworkCheck() {
+        if (isNetworkChangePending) return
+        isNetworkChangePending = true
+        webView.postDelayed({
+            isNetworkChangePending = false
+            val targetUrl = getBaseUrl()
+            val targetHost = Uri.parse(targetUrl).host ?: return@postDelayed
+            if (targetHost != lastNetworkHost) {
+                lastNetworkHost = targetHost
+                webView.loadUrl(targetUrl)
+            }
+        }, 500)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
